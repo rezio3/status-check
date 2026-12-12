@@ -1,9 +1,55 @@
+@use "../style/colors" as c;
+
 .footer-bar {
-  margin-top: auto;
   width: 100%;
-  height: 120px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 15px 30px black;
+  margin-top: auto;
+  border-top: 1px solid rgba(c.$text, 0.06);
+  background: #fafafc;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__logo-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__logo {
+    height: 22px;
+    width: auto;
+  }
+
+  &__name {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: c.$text;
+  }
+
+  &__tagline,
+  &__copyright {
+    font-size: 13px;
+    color: c.$muted;
+  }
+
+  @media (max-width: 575.98px) {
+    &__inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
 }

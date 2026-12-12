@@ -26,7 +26,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
 }
 
@@ -46,4 +46,18 @@
 
 .bg-dark80 {
   background-color: rgba(0, 0, 0, 0.08);
+}
+
+.txt-muted {
+  color: c.$muted;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

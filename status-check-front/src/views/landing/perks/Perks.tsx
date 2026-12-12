@@ -4,47 +4,38 @@ import WatchLaterIcon from "@mui/icons-material/WatchLater";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import Header from "../../../components/Header";
 
-const ICON_COLOR = "text-primary";
-
 const Perks = () => {
   const items = [
     {
-      icon: <VerifiedUserIcon className={ICON_COLOR} fontSize="large" />,
+      icon: <VerifiedUserIcon />,
       header: "Bezpieczne dane",
       description: "Twoje dane są u nas bezpieczne i chronione.",
     },
     {
-      icon: <WatchLaterIcon className={ICON_COLOR} fontSize="large" />,
+      icon: <WatchLaterIcon />,
       header: "Aktualizacje na bieżąco",
       description: "Status naprawy aktualizowany w czasie rzeczywistym.",
     },
     {
-      icon: <NotificationsIcon className={ICON_COLOR} fontSize="large" />,
+      icon: <NotificationsIcon />,
       header: "Powiadomienia",
       description: "Otrzymasz powiadomienie, gdy auto będzie gotowe.",
     },
   ];
   return (
-    <div
-      className="bg-dark40 w-100 d-flex justify-content-between p-4 rounded-4"
-      style={{ marginBottom: 100 }}
-    >
+    <section className="perks">
       {items.map((perk) => (
-        <div
-          className="d-flex align-items-center gap-3"
-          style={{ maxWidth: 280 }}
-          key={perk.header}
-        >
-          {perk.icon}
-          <div className="d-flex flex-column gap-1">
-            <Header style={{ fontWeight: 600, fontSize: 16 }} as="h3">
+        <div className="perks__item" key={perk.header}>
+          <div className="perks__icon">{perk.icon}</div>
+          <div>
+            <Header as="h3" className="perks__title">
               {perk.header}
             </Header>
-            <Text style={{ fontSize: 14 }}>{perk.description}</Text>
+            <Text className="perks__desc">{perk.description}</Text>
           </div>
         </div>
       ))}
-    </div>
+    </section>
   );
 };
 

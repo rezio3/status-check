@@ -1,26 +1,31 @@
-import Header from "../../../components/Header";
 import Text, { TextColor } from "../../../components/Text";
-import DirectionsCarFilledIcon from "@mui/icons-material/DirectionsCarFilled";
+import "./CarFound.scss";
 
 type CarFoundPropsType = {
   plateNumber: string;
-  vin: string;
 };
 
-const CarFound = ({ plateNumber, vin }: CarFoundPropsType) => {
+const CarFound = ({ plateNumber }: CarFoundPropsType) => {
   return (
-    <div className="border border-dark-subtle rounded p-3 mt-5">
-      <Header as="h4" className="d-flex align-items-center gap-2 mb-4">
-        <DirectionsCarFilledIcon />
-        {plateNumber}
-      </Header>
-      <Text>
-        <strong>Numer VIN:</strong> {vin}
-      </Text>
-      <Text>
-        <strong>Status:</strong> w naprawie
-      </Text>
-      <Text color={TextColor.Muted} style={{ fontSize: 12 }}>
+    <div className="car-found">
+      <div className="car-found__header">
+        <div>
+          <Text className="car-found__title" color={TextColor.Muted}>
+            Znaleziono pojazd
+          </Text>
+          <div className="plate-badge">
+            <span className="plate-eu" aria-hidden="true">
+              <span className="plate-eu__stars" />
+              PL
+            </span>
+            <span className="plate-badge__number">{plateNumber}</span>
+          </div>
+        </div>
+        <span className="car-found__status">
+          <span className="car-found__dot" />W naprawie
+        </span>
+      </div>
+      <Text color={TextColor.Muted} className="car-found__note">
         * Dane osobowe właściciela są ukryte ze względów prywatności.
       </Text>
     </div>
