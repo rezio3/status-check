@@ -1,0 +1,60 @@
+@use "./colors" as c;
+
+// Glass panel used across the whole UI
+@mixin glass($bg: c.$glass) {
+  border: 1px solid c.$border;
+  background: $bg;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+// HUD corner brackets (uses ::before / ::after)
+@mixin hud-corners($color: c.$accent, $size: 14px, $offset: -1px) {
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: $size;
+    height: $size;
+    pointer-events: none;
+    opacity: 0.55;
+    transition: opacity 0.3s ease, width 0.3s ease, height 0.3s ease;
+  }
+
+  &::before {
+    top: $offset;
+    left: $offset;
+    border-top: 2px solid $color;
+    border-left: 2px solid $color;
+    border-top-left-radius: inherit;
+  }
+
+  &::after {
+    right: $offset;
+    bottom: $offset;
+    border-right: 2px solid $color;
+    border-bottom: 2px solid $color;
+    border-bottom-right-radius: inherit;
+  }
+
+  &:hover::before,
+  &:hover::after {
+    opacity: 1;
+    width: $size * 1.8;
+    height: $size * 1.8;
+  }
+}
+
+@mixin gradient-text {
+  background: linear-gradient(
+    100deg,
+    c.$primary-glow 0%,
+    c.$pink 38%,
+    c.$secondary-glow 70%,
+    c.$accent 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

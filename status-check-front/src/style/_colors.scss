@@ -1,4 +1,27 @@
-$primary: #d96d37;
-$secondary: #6c63ff;
-$text: #16172b;
-$muted: #5d6075;
+// Brand
+$primary: #d96d37; // solar flare
+$primary-glow: #ff9a5c;
+$secondary: #6c63ff; // nebula violet
+$secondary-glow: #a59fff;
+$accent: #4de1ff; // ion cyan
+$pink: #ff4fa3;
+
+// Deep space surfaces
+$space-950: #03040b;
+$space-900: #060818;
+$space-800: #0b0e24;
+$space-700: #141838;
+
+// Text
+$text: #e9ecff;
+$muted: #9aa0c8;
+
+// Lines / glass
+$border: rgba(165, 159, 255, 0.16);
+$border-strong: rgba(165, 159, 255, 0.32);
+$glass: rgba(14, 17, 42, 0.55);
+$glass-strong: rgba(14, 17, 42, 0.78);
+
+$font-display: "Chakra Petch", "Exo 2", sans-serif;
+$font-body: "Exo 2", "Montserrat", sans-serif;
+$font-brand: "Orbitron", "Chakra Petch", sans-serif;

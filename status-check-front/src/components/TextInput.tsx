@@ -20,18 +20,8 @@ const TextInput = ({
       id="outlined-basic"
       sx={{
         width: "300px",
-        "& .MuiOutlinedInput-root": {
-          backgroundColor: "transparent",
-          "& fieldset": {
-            borderColor: "rgba(0, 0, 0, 0.23)",
-          },
-        },
         "& .MuiInputBase-input": {
           backgroundColor: "transparent !important",
-        },
-        "& input:-webkit-autofill": {
-          WebkitBoxShadow: "0 0 0 1000px transparent inset !important",
-          transition: "background-color 5000s ease-in-out 0s",
         },
       }}
       label={

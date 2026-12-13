@@ -1,20 +1,22 @@
 @use "../../../style/colors" as c;
+@use "../../../style/mixins" as m;
 
 $text: c.$text;
-$muted: c.$muted;
-$border: rgba(22, 23, 43, 0.08);
-$primary-dark: #c45a27;
 $radius-lg: 24px;
 
 .car-found {
+  position: relative;
   width: 100%;
   max-width: 560px;
   padding: 24px;
-  border: 1px solid $border;
   border-radius: $radius-lg;
-  background: #fff;
-  box-shadow: 0 24px 56px -24px rgba($text, 0.25);
+  @include m.glass(rgba(c.$space-800, 0.72));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(c.$accent, 0.1),
+    0 30px 70px -28px rgba(c.$accent, 0.55);
   animation: landing-fade-up 0.4s ease-out both;
+  @include m.hud-corners(c.$accent, 16px);
 
   &__header {
     display: flex;
@@ -26,35 +28,43 @@ $radius-lg: 24px;
 
   &__title {
     margin-bottom: 8px !important;
+    font-family: c.$font-display;
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
+    color: c.$accent !important;
+    text-shadow: 0 0 10px rgba(c.$accent, 0.6);
   }
 
   &__status {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 12px;
+    padding: 6px 14px;
+    border: 1px solid rgba(c.$primary-glow, 0.45);
     border-radius: 999px;
-    background: rgba(c.$primary, 0.1);
+    background: rgba(c.$primary, 0.14);
+    box-shadow: 0 0 20px -6px rgba(c.$primary, 0.8);
+    font-family: c.$font-display;
     font-size: 13px;
     font-weight: 600;
-    color: $primary-dark;
+    letter-spacing: 0.06em;
+    color: c.$primary-glow;
   }
 
   &__dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: c.$primary;
+    background: c.$primary-glow;
     animation: landing-pulse 2s infinite;
   }
 
   &__note {
     margin-top: 16px;
     font-size: 12px;
+    color: c.$muted !important;
   }
 }
 
@@ -62,9 +72,10 @@ $radius-lg: 24px;
   display: inline-flex;
   align-items: stretch;
   overflow: hidden;
-  border: 2px solid $text;
+  border: 2px solid rgba(c.$text, 0.85);
   border-radius: 8px;
-  background: #fff;
+  background: rgba(233, 236, 255, 0.05);
+  box-shadow: 0 0 16px -6px rgba(c.$accent, 0.8);
 
   .plate-eu {
     width: 24px;
@@ -78,10 +89,12 @@ $radius-lg: 24px;
 
   &__number {
     padding: 4px 12px;
+    font-family: c.$font-display;
     font-size: 1.25rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: $text;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(c.$accent, 0.6);
   }
 }

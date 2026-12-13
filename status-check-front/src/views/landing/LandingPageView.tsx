@@ -33,6 +33,16 @@ const LandingPageView = () => {
       <section className="landing-hero">
         <div className="landing-hero__glow landing-hero__glow--primary" />
         <div className="landing-hero__glow landing-hero__glow--secondary" />
+        <div className="landing-hero__orbits" aria-hidden="true">
+          <span className="landing-hero__orbit landing-hero__orbit--1">
+            <span className="landing-hero__satellite" />
+          </span>
+          <span className="landing-hero__orbit landing-hero__orbit--2">
+            <span className="landing-hero__satellite landing-hero__satellite--violet" />
+          </span>
+        </div>
+        <div className="landing-hero__moon" aria-hidden="true" />
+        <div className="landing-hero__planet" aria-hidden="true" />
         <div className="container d-flex flex-column align-items-center">
           <div className="landing-hero__content d-flex flex-column align-items-center">
             <FeatureBadge />

@@ -46,16 +46,10 @@ const PlateSearch = ({ isPending, onSearch }: PlateSearchPropsType) => {
           minHeight: 56,
           px: 3.5,
           borderRadius: "12px",
-          textTransform: "none",
           fontSize: 16,
           fontWeight: 700,
-          boxShadow: "0 8px 20px -6px rgba(217, 109, 55, 0.6)",
-          "&:hover": {
-            boxShadow: "0 10px 24px -6px rgba(217, 109, 55, 0.7)",
-          },
-          "&.Mui-disabled": {
-            boxShadow: "none",
-          },
+          letterSpacing: "0.08em",
+          textTransform: "uppercase",
         }}
       >
         Sprawdź

@@ -1,0 +1,228 @@
+@use "sass:list";
+@use "sass:math";
+@use "sass:string";
+@use "../style/colors" as c;
+
+$field-w: 2560;
+$field-h: 2000;
+
+@function star-field($count, $colors) {
+  $value: "";
+  @for $i from 1 through $count {
+    $color: list.nth($colors, math.random(list.length($colors)));
+    $star: "#{math.random($field-w)}px #{math.random($field-h)}px #{$color}";
+    @if $i == 1 {
+      $value: $star;
+    } @else {
+      $value: "#{$value}, #{$star}";
+    }
+  }
+  @return string.unquote($value);
+}
+
+$star-colors: (#ffffff, #ffffff, #ffffff, #cfd8ff, #bfefff, #ffd9c2);
+
+@keyframes cosmos-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-#{$field-h}px);
+  }
+}
+
+@keyframes cosmos-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes cosmos-nebula {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.12);
+  }
+}
+
+@keyframes cosmos-comet {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-35deg);
+  }
+  2% {
+    opacity: 1;
+  }
+  9% {
+    opacity: 0;
+    transform: translate3d(-620px, 434px, 0) rotate(-35deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-620px, 434px, 0) rotate(-35deg);
+  }
+}
+
+.cosmos {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -10%, #12163a 0%, transparent 60%),
+    radial-gradient(ellipse 90% 60% at 50% 120%, #140a26 0%, transparent 60%),
+    c.$space-950;
+
+  &__nebula {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    mix-blend-mode: screen;
+    animation: cosmos-nebula 38s ease-in-out infinite;
+
+    &--violet {
+      top: -12%;
+      right: -10%;
+      width: 60vw;
+      height: 60vw;
+      max-width: 900px;
+      max-height: 900px;
+      background: radial-gradient(
+        circle,
+        rgba(c.$secondary, 0.45),
+        rgba(c.$secondary, 0) 70%
+      );
+    }
+
+    &--flare {
+      top: 18%;
+      left: -18%;
+      width: 55vw;
+      height: 55vw;
+      max-width: 820px;
+      max-height: 820px;
+      background: radial-gradient(
+        circle,
+        rgba(c.$primary, 0.32),
+        rgba(c.$pink, 0.12) 45%,
+        transparent 70%
+      );
+      animation-duration: 46s;
+      animation-delay: -12s;
+    }
+
+    &--ion {
+      bottom: -20%;
+      right: 10%;
+      width: 50vw;
+      height: 50vw;
+      max-width: 760px;
+      max-height: 760px;
+      background: radial-gradient(
+        circle,
+        rgba(c.$accent, 0.2),
+        transparent 70%
+      );
+      animation-duration: 52s;
+      animation-delay: -24s;
+    }
+  }
+
+  &__stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    background: transparent;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: #{$field-h}px;
+      left: 0;
+      width: inherit;
+      height: inherit;
+      border-radius: 50%;
+      box-shadow: inherit;
+    }
+
+    &--far {
+      width: 1px;
+      height: 1px;
+      opacity: 0.7;
+      box-shadow: star-field(650, $star-colors);
+      animation: cosmos-drift 240s linear infinite;
+    }
+
+    &--mid {
+      width: 2px;
+      height: 2px;
+      opacity: 0.85;
+      box-shadow: star-field(180, $star-colors);
+      animation: cosmos-drift 160s linear infinite;
+    }
+
+    &--near {
+      width: 3px;
+      height: 3px;
+      box-shadow: star-field(60, $star-colors);
+      filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.8));
+      animation:
+        cosmos-drift 110s linear infinite,
+        cosmos-twinkle 4s ease-in-out infinite;
+    }
+  }
+
+  &__comet {
+    position: absolute;
+    width: 160px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      #fff 0%,
+      rgba(c.$accent, 0.7) 20%,
+      transparent 100%
+    );
+    filter: drop-shadow(0 0 6px rgba(c.$accent, 0.9));
+    opacity: 0;
+    animation: cosmos-comet 14s linear infinite;
+
+    &--1 {
+      top: 8%;
+      right: 12%;
+      animation-delay: 3s;
+    }
+
+    &--2 {
+      top: 28%;
+      right: 42%;
+      animation-duration: 19s;
+      animation-delay: 9s;
+    }
+
+    &--3 {
+      top: 4%;
+      right: 68%;
+      animation-duration: 23s;
+      animation-delay: 15s;
+    }
+  }
+
+  &__vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at center,
+      transparent 55%,
+      rgba(0, 0, 0, 0.55) 100%
+    );
+  }
+}

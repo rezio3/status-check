@@ -1,5 +1,5 @@
 import Text from "../components/Text";
-import carStatusLogo from "../assets/logoCarStatus.svg";
+import carStatusLogo from "../assets/logoCarStatusLight.svg";
 import "./Footer.scss";
 
 const Footer = () => {

@@ -6,15 +6,15 @@ import Text from "../components/Text";
 import { LoginModal } from "../views/loginModal/LoginModal";
 import { useState } from "react";
 import { useAuthUser, useLogoutMutation } from "../hooks/useAuth";
-import carStatusLogo from "../assets/logoCarStatus.svg";
+import carStatusLogo from "../assets/logoCarStatusLight.svg";
 
 const BUTTON_SX = {
   minHeight: 42,
   px: 2.5,
   borderRadius: "12px",
   textTransform: "none",
-  fontSize: 16,
-  fontWeight: 700,
+  fontSize: 15,
+  fontWeight: 600,
 } as const;
 
 const NavBar = () => {
@@ -47,10 +47,14 @@ const NavBar = () => {
           <Text as="span" className="nav-bar__name">
             Car status
           </Text>
+          <span className="nav-bar__signal" aria-hidden="true">
+            <span className="nav-bar__signal-dot" />
+            online
+          </span>
         </a>
         <div>
           {isLoading ? (
-            <CircularProgress size={24} />
+            <CircularProgress size={24} sx={{ color: "#4de1ff" }} />
           ) : isAuthenticated ? (
             <Button
               variant="outlined"
@@ -60,11 +64,14 @@ const NavBar = () => {
               startIcon={<LogoutIcon />}
               sx={{
                 ...BUTTON_SX,
-                color: "#16172b",
-                borderColor: "rgba(22, 23, 43, 0.15)",
+                color: "#e9ecff",
+                borderColor: "rgba(165, 159, 255, 0.3)",
+                backgroundColor: "rgba(14, 17, 42, 0.5)",
+                backdropFilter: "blur(8px)",
                 "&:hover": {
-                  borderColor: "rgba(22, 23, 43, 0.3)",
-                  backgroundColor: "rgba(22, 23, 43, 0.04)",
+                  borderColor: "#4de1ff",
+                  backgroundColor: "rgba(77, 225, 255, 0.08)",
+                  boxShadow: "0 0 22px -6px rgba(77, 225, 255, 0.8)",
                 },
               }}
             >
@@ -76,13 +83,7 @@ const NavBar = () => {
               color="primary"
               onClick={handleOpenLoginModal}
               startIcon={<LoginIcon />}
-              sx={{
-                ...BUTTON_SX,
-                boxShadow: "0 8px 20px -8px rgba(217, 109, 55, 0.6)",
-                "&:hover": {
-                  boxShadow: "0 10px 24px -8px rgba(217, 109, 55, 0.7)",
-                },
-              }}
+              sx={BUTTON_SX}
             >
               Zaloguj
             </Button>

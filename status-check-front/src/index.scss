@@ -1,12 +1,59 @@
+@use "./style/colors" as c;
+
 * {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  font-family: "Montserrat", sans-serif;
+}
+
+html {
+  color-scheme: dark;
+  background-color: c.$space-950;
+}
+
+body {
+  font-family: c.$font-body;
+  background-color: c.$space-950;
+  color: c.$text;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: c.$font-display;
 }
 
 #root {
-  background-color: white;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(c.$secondary, 0.55);
+  color: #fff;
+}
+
+// Sci-fi scrollbar
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(c.$secondary, 0.55) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: c.$space-950;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid c.$space-950;
+  border-radius: 999px;
+  background: linear-gradient(c.$secondary, c.$primary);
 }

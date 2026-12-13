@@ -6,7 +6,7 @@ import { getCarStatusLabel } from "../../../../utils/carStatus";
 
 const CarElement = ({ carData }: { carData: Car }) => {
   return (
-    <div className="position-relative bg-dark40 w-100 rounded-3 p-4 ps-5 overflow-hidden">
+    <div className="holo-card position-relative w-100 rounded-4 p-4 ps-5 overflow-hidden">
       {carData.order && <BadgeAbsolute content={carData.order} />}
       {!carData.order && (
         <BadgeAbsolute content={getCarStatusLabel(carData.status)} />
@@ -29,8 +29,8 @@ type BadgeOrderAbsolutePropsType = {
 const BadgeAbsolute: React.FC<BadgeOrderAbsolutePropsType> = ({ content }) => {
   return (
     <div
-      className="position-absolute bg-primary text-white px-2 py-1"
-      style={{ top: 0, left: 0, borderBottomRightRadius: 8, fontSize: 14 }}
+      className="holo-badge position-absolute text-white px-3 py-1"
+      style={{ top: 0, left: 0, borderBottomRightRadius: 12, fontSize: 13 }}
     >
       {content}
     </div>
